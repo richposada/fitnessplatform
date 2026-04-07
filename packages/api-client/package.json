@@ -1,0 +1,21 @@
+{
+  "name": "@fitnessplatform/api-client",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "codegen": "orval --config orval.config.ts"
+  },
+  "dependencies": {
+    "@fitnessplatform/types": "workspace:*",
+    "@tanstack/react-query": "^5.65.1"
+  },
+  "devDependencies": {
+    "@fitnessplatform/config": "workspace:*",
+    "orval": "^7.5.0",
+    "typescript": "^5.4.5"
+  }
+}

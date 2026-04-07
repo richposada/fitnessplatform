@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: timescale/timescaledb-ha:pg16-latest
+    container_name: fitnessplatform-postgres
+    environment:
+      POSTGRES_USER: fp_user
+      POSTGRES_PASSWORD: fp_password
+      POSTGRES_DB: fitnessplatform
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/home/postgres/pgdata/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fp_user -d fitnessplatform"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: fitnessplatform-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    name: fitnessplatform_postgres_data
+  redis_data:
+    name: fitnessplatform_redis_data

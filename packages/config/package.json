@@ -1,0 +1,15 @@
+{
+  "name": "@fitnessplatform/config",
+  "version": "0.0.1",
+  "private": true,
+  "exports": {
+    "./tsconfig": "./tsconfig.base.json",
+    "./tsconfig/nest": "./tsconfig.nest.json",
+    "./tsconfig/next": "./tsconfig.next.json",
+    "./tsconfig/react-native": "./tsconfig.react-native.json",
+    "./eslint": "./eslint.config.js",
+    "./prettier": "./prettier.config.js",
+    "./jest/base": "./jest.base.js",
+    "./jest/nest": "./jest.nest.js"
+  }
+}

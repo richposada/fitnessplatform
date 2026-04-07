@@ -1,0 +1,12 @@
+{
+  "extends": "@fitnessplatform/config/tsconfig/nest",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./",
+    "paths": {
+      "@app/*": ["src/*"]
+    }
+  },
+  "include": ["src/**/*", "test/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
